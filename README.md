@@ -19,6 +19,8 @@
 
 # wsm-my-lisp
 
+**Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
+
 **Lisp on Lisp.**
 
 Self-hosted growth target for WSM: Lisp + the target machine's own
@@ -106,6 +108,10 @@ capabilities у Rust**; міграція → Cyberpunk track.
 **Архітектурне уточнення:** Production/self-hosting шлях має Lisp як semantic authority, але C і Rust дозволені як bootstrap, runtime, tooling або target substrates із явним provenance. Вони не стають semantic authority лише через участь у виконанні. Не писати eval/apply/reader/environment semantics у ASM — це Lisp/CML territory.
 
 ## Ліцензія · ВОЛЬНОСТІ
+
+**Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+
+**Authorship.** The authored work in this repository is solely the work of AHAPXICT. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 Канонічний текст у [LICENSE](LICENSE) — п'ять речень ВОЛЬНОСТЕЙ. Він визначає принцип вільного користування, вивчення, зміни й творення нового, пам'ятання про волю іншого, недопущення влади над наступниками та прагнення залишати більше можливостей і менше залежності.
 

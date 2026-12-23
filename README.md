@@ -21,6 +21,8 @@
 
 **Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
 
+> **Виправлення атрибуції · Attribution correction:** Машина або програмний інструмент не визнаються автором чи співавтором; докладна декларація й аудит історичних записів — [AUTHORSHIP-CORRECTION.md](AUTHORSHIP-CORRECTION.md).
+
 **Lisp on Lisp.**
 
 Self-hosted growth target for WSM: Lisp + the target machine's own

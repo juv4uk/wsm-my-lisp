@@ -70,7 +70,9 @@ the **self-hosting destination**. Neither absorbs the other.
 
 See `repo.lisp` for the full scope declaration.
 
-## Status, 2026-09-02 (+ authority note 2026-09-11)
+## Historical status snapshot / Історичний зріз стану (2026-09-02; authority note 2026-09-11)
+
+This section preserves the verified snapshot from its stated date. It is not the current status; see the dated CI evidence below.
 
 `external/sens` is a git submodule. `lib/meta-eval.lisp` is the starting
 point for "my Lisp in my Lisp" — not yet fully running on the asm core.
@@ -94,10 +96,12 @@ ABI as CML/`wsm-os-target`. Bounded 4096-byte arena, no GC.
 | `harness-cond` | `right` (real cml front-end compile, wsm-my-lisp#4) |
 | `harness-quote` | `radio` (real cml front-end compile, wsm-my-lisp#4) |
 
-**Next:** Stage2/Stage3 meta-eval on asm nucleus; `dll/` freeze + migration
+**Next at the time of this snapshot:** Stage2/Stage3 meta-eval on asm nucleus; `dll/` freeze + migration
 per inventory doc; QEMU later.
 
-## Статус (укр.)
+## Статус українською — історичний зріз (2026-09-02)
+
+Цей стислий розділ теж фіксує стан на дату історичного зрізу, а не поточний стан репозиторію. Новіші перевірені результати наведено нижче.
 
 **Lisp-first.** Self-hosting ядро — `asm/` + `harness/`.  
 `dll/` — тимчасовий Windows embed для Cyberpunk; **без нових Lisp
@@ -106,6 +110,20 @@ capabilities у Rust**; міграція → Cyberpunk track.
 Точка входу в документацію: `docs/CURRENT.md`.
 
 **Архітектурне уточнення:** Production/self-hosting шлях має Lisp як semantic authority, але C і Rust дозволені як bootstrap, runtime, tooling або target substrates із явним provenance. Вони не стають semantic authority лише через участь у виконанні. Не писати eval/apply/reader/environment semantics у ASM — це Lisp/CML territory.
+
+## Current verification / Поточна перевірка (2026-12-23)
+
+**English.** The [deep self-hosting gate run 51264835771](https://github.com/juv4uk/wsm-my-lisp/actions/runs/51264835771) completed successfully on commit `8f9234cd98f8606cc6d3aa074bc30fa1bdce97a7` on 2026-12-23. Its job verified the pinned SENS authority, built the SENS CLI from gitlink `8ae1c1833981b8dca38d0f2f074f40481dab5d47`, ran `cargo test --manifest-path harness/Cargo.toml --locked --all-targets`, built the release witness binaries, and executed the named release witnesses (atom, cons, equality, lambda, bounded countdown, closure identity, `cond`, and `quote`). The test surface also passed the arena-capacity, compiler-corpus parity, semantic-authority, SID8 fail-closed, and type-error-path checks.
+
+The machine-import check reported `CI_GLUE_NO_SEMANTICS`: it is a mechanical boundary/provenance audit, **not** a semantic-conformance verdict. This run is evidence for the exact commit linked above, not a claim that all later commits were executed by that run.
+
+**Limit.** This does not establish that the complete `lib/meta-eval.lisp` call graph runs on `asm/nucleus.s`, nor that self-hosting is complete. The active roadmap still treats the Stage 2 evaluator call graph and Stage 3 self-hosting closure as separate unfinished milestones. The [current documentation entry point](docs/CURRENT.md) and [roadmap](docs/ROADMAP.md) remain authoritative for those boundaries.
+
+**Українською.** [Запуск повної перевірки self-hosting № 51264835771](https://github.com/juv4uk/wsm-my-lisp/actions/runs/51264835771) успішно завершився 23.12.2026 на коміті `8f9234cd98f8606cc6d3aa074bc30fa1bdce97a7`. Завдання перевірило закріплене джерело семантичної влади SENS, зібрало SENS CLI з gitlink `8ae1c1833981b8dca38d0f2f074f40481dab5d47`, виконало `cargo test --manifest-path harness/Cargo.toml --locked --all-targets`, зібрало release-свідки й запустило їх: atom, cons, рівність, lambda, обмежений countdown, ідентичність closure, `cond` та `quote`. Також пройшли перевірки місткості арени, паритету корпусу компілятора, семантичної влади, fail-closed для SID8 та помилок типів.
+
+Перевірка machine-import повернула `CI_GLUE_NO_SEMANTICS`: це механічна перевірка межі та походження, **а не висновок про семантичну відповідність**. Запуск доводить саме результати для зазначеного коміту; він не означає, що цей запуск перевірив усі пізніші коміти.
+
+**Межа доказу.** Це не доводить, що повний граф викликів `lib/meta-eval.lisp` виконується на `asm/nucleus.s`, і не означає завершення self-hosting. Чинна дорожня карта окремо залишає незавершеними Стадію 2 — граф викликів evaluator — та Стадію 3 — замикання self-hosting. Для цих меж авторитетними залишаються [поточна точка входу в документацію](docs/CURRENT.md) та [дорожня карта](docs/ROADMAP.md).
 
 ## Ліцензія · ВОЛЬНОСТІ
 

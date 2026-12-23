@@ -81,7 +81,7 @@ point for "my Lisp in my Lisp" — not yet fully running on the asm core.
 primitives (`wsm_cons`, `wsm_car`, `wsm_cdr`, `wsm_eq`, `wsm_atom`), same
 ABI as CML/`wsm-os-target`. Bounded 4096-byte arena, no GC.
 
-**Parity witnesses** (`harness/`, executed):
+**Parity witnesses at this historical snapshot** (`harness/`, executed). All ten named binaries in this table were subsequently rebuilt and re-executed by the [deep self-hosting gate run 51264835771](https://github.com/juv4uk/wsm-my-lisp/actions/runs/51264835771) on commit `8f9234cd98f8606cc6d3aa074bc30fa1bdce97a7` (2026-12-23):
 
 | Witness | Result |
 |---|---|

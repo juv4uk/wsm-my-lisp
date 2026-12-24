@@ -1,0 +1,54 @@
+name: Exact SENS DomainIdentity consumer
+
+on:
+  push:
+    paths:
+      - "harness/Cargo.toml"
+      - "harness/Cargo.lock"
+      - "harness/tests/domain_identity_consumer.rs"
+      - "external/sens"
+      - ".github/workflows/domain-identity-consumer.yml"
+  pull_request:
+    paths:
+      - "harness/Cargo.toml"
+      - "harness/Cargo.lock"
+      - "harness/tests/domain_identity_consumer.rs"
+      - "external/sens"
+      - ".github/workflows/domain-identity-consumer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  domain-identity-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    steps:
+      - name: Checkout WSM source without unrelated submodules
+        uses: actions/checkout@v5
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Checkout the exact SENS submodule pinned by this tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth 1 external/sens
+          expected="$(git ls-tree HEAD external/sens | sed -n 's/^160000 commit \\([0-9a-f]*\\)\\t.*/\\1/p')"
+          actual="$(git -C external/sens rev-parse HEAD)"
+          test -n "$expected"
+          test "$actual" = "$expected"
+          printf 'SENS_PIN=%s\\n' "$actual" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check focused test formatting
+        run: rustfmt --edition 2021 --check harness/tests/domain_identity_consumer.rs
+
+      - name: Compile and run WSM consumer against the pinned SENS identity API
+        run: cargo test --manifest-path harness/Cargo.toml --locked --test domain_identity_consumer

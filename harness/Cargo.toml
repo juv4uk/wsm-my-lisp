@@ -8,6 +8,9 @@ license-file = "../LICENSE"
 # Представлення цільового слова беремо з ратифікованого target contract,
 # а не дублюємо теги/канонічне t у witness-коді.
 wsm-os-target = { git = "https://github.com/juv4uk/wsm-target-contract.git", rev = "d3663026dbcce73e2b8e32238910c3f8f7dea833", package = "wsm-os-target" }
+# Semantic identity is owned by the exact SENS source pinned at external/sens.
+# This harness consumes the typed API; it does not mirror domain tables.
+sens = { path = "../external/sens/crates/sens" }
 
 [[bin]]
 name = "harness-atom"

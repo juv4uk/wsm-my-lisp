@@ -1,9 +1,7 @@
 use sens::{
     fasl_decode_program, fasl_encode_program, parse_binary_source_words, wire_decode_program,
-    wire_encode_program, Bit1, Bit2, Bit3, Bit4, Bit5, Bit6, Bit7, Bit8, Bit9,
-    BinarySourceWord, CoreDomainIdentity, DomainIdentity, Exactness, Expr, ExprKind,
-    PredicateBit, Racana2, Bija3, CoreD4, CoreD5, CoreD6, SoundD7, CoreD8, CoreD9,
-    Span, Value,
+    wire_encode_program, BinarySourceWord, Bit1, Bit2, Bit3, Bit4, Bit5, Bit6, Bit7, Bit8,
+    Bit9, CoreDomainIdentity, DomainIdentity, Exactness, Expr, ExprKind, Span, Value,
 };
 use std::collections::HashSet;
 use std::rc::Rc;
@@ -105,14 +103,14 @@ fn first_class_value_and_ast_round_trip_through_fasl_and_wire() {
     for identity in identities {
         let source_value = Value::DomainIdentity(identity);
         assert_eq!(source_value.as_domain_identity(), Some(identity));
-        assert_ne!(source_value.as_sens8(), Some(sens::Sens8::from_packed_byte(1)));
+        assert!(source_value.as_sens8().is_none());
 
         // A domain identity remains ordinary first-class data inside a Pair.
         let stored = Value::Pair(Rc::new(source_value.clone()), Rc::new(Value::Nil));
         match stored {
             Value::Pair(car, cdr) => {
                 assert_eq!(car.as_domain_identity(), Some(identity));
-                assert!(matches!(*cdr, Value::Nil));
+                assert!(matches!(cdr.as_ref(), Value::Nil));
             }
             other => panic!("expected stored domain value, got {other:?}"),
         }

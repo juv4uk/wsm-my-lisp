@@ -38,11 +38,13 @@ jobs:
         run: |
           set -euo pipefail
           git submodule update --init --depth 1 external/sens
-          expected="$(git ls-tree HEAD external/sens | sed -n 's/^160000 commit \\([0-9a-f]*\\)\\t.*/\\1/p')"
+          read -r mode object_type expected path < <(git ls-tree HEAD external/sens)
           actual="$(git -C external/sens rev-parse HEAD)"
-          test -n "$expected"
+          test "$mode" = "160000"
+          test "$object_type" = "commit"
+          test "$path" = "external/sens"
           test "$actual" = "$expected"
-          printf 'SENS_PIN=%s\\n' "$actual" >> "$GITHUB_STEP_SUMMARY"
+          printf 'SENS_PIN=%s\n' "$actual" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install stable Rust toolchain
         uses: dtolnay/rust-toolchain@stable

@@ -29,6 +29,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # harness/Cargo.toml бере sens із ../external/sens/crates/sens:
+          # без підмодуля cargo не знаходить пакета «sens».
+          submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
       - name: Verify ratified target pin
         run: |

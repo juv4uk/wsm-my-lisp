@@ -1,7 +1,7 @@
 use sens::{
     fasl_decode_program, fasl_encode_program, parse_binary_source_words, wire_decode_program,
-    wire_encode_program, BinarySourceWord, Bit1, Bit2, Bit3, Bit4, Bit5, Bit6, Bit7, Bit8,
-    Bit9, CoreDomainIdentity, DomainIdentity, Exactness, Expr, ExprKind, Span, Value,
+    wire_encode_program, BinarySourceWord, Bit1, Bit2, Bit3, Bit4, Bit5, Bit6, Bit7, Bit8, Bit9,
+    CoreDomainIdentity, DomainIdentity, Exactness, Expr, ExprKind, Span, Value,
 };
 use std::collections::HashSet;
 use std::rc::Rc;
@@ -107,7 +107,7 @@ fn first_class_value_and_ast_round_trip_through_fasl_and_wire() {
 
         // A domain identity remains ordinary first-class data inside a Pair.
         let stored = Value::Pair(Rc::new(source_value.clone()), Rc::new(Value::Nil));
-        match stored {
+        match &stored {
             Value::Pair(car, cdr) => {
                 assert_eq!(car.as_domain_identity(), Some(identity));
                 assert!(matches!(cdr.as_ref(), Value::Nil));
